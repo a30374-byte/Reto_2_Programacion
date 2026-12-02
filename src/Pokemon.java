@@ -48,14 +48,14 @@ public class Pokemon {
 
                             break;
                     }
-
                     break;
                 case 2:
-
+                    calcularSuperEficaz(sc, Constantes.tiposPokemon, Constantes.efectividadesPokemon);
 
                     break;
                 case 3:
-
+                    mostrarTabla(sc, Constantes.tiposPokemon, Constantes.efectividadesPokemon,
+                            Constantes.MENSAJES_EFICACIAS);
 
                     break;
                 case 4:
@@ -70,28 +70,9 @@ public class Pokemon {
             }
         } while (iChoice != 5);
     }
-/*
-"ACERO",
-            "AGUA",
-            "BICHO",
-            "DRAGÓN",
-            "ELÉCTRICO",
-            "FANTASMA",
-            "FUEGO",
-            "HADA",
-            "HIELO",
-            "LUCHA",
-            "NORMAL",
-            "PLANTA",
-            "PSÍQUICO",
-            "ROCA",
-            "SINIESTRO",
-            "TIERRA",
-            "VENENO",
-            "VOLADOR"
- */
+
     public static void calcularDebilidadesSingle(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon) {
-        String strType = "";
+        String strType;
         int iType = 0;
 
         do {
@@ -122,8 +103,8 @@ public class Pokemon {
     }
 
     public static void calcularDebilidadesDouble(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon) {
-        String strType1 = "";
-        String strType2 = "";
+        String strType1;
+        String strType2;
         int iType1 = 0;
         int iType2 = 0;
 
@@ -183,4 +164,82 @@ public class Pokemon {
 
         System.out.println();
     }
+
+    public static void calcularSuperEficaz(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon) {
+        String strType;
+        int iType = 0;
+
+        do {
+            System.out.println("Qué tipo quieres mirar? (Mayúsculas y con tildes)");
+            strType = sc.next();
+
+        } while (!strType.equals("AGUA") && !strType.equals("ACERO") && !strType.equals("BICHO") &&
+                !strType.equals("DRAGÓN") && !strType.equals("ELÉCTRICO") && !strType.equals("FANTASMA") &&
+                !strType.equals("FUEGO") && !strType.equals("HADA") && !strType.equals("HIELO") &&
+                !strType.equals("LUCHA") && !strType.equals("NORMAL") && !strType.equals("PLANTA") &&
+                !strType.equals("PSÍQUICO") && !strType.equals("ROCA") && !strType.equals("SINIESTRO") &&
+                !strType.equals("TIERRA") && !strType.equals("VENENO") && !strType.equals("VOLADOR"));
+
+        for (int i = 0; i < tiposPokemon.length; i++) {
+            if (strType.equals(tiposPokemon[i])) {
+                iType = i;
+            }
+        }
+
+        System.out.println("Es super eficaz contra:");
+        for (int i = 0; i < efectividadesPokemon.length; i++) {
+            if (efectividadesPokemon[iType][i] == 2) {
+                System.out.printf("%s%n", tiposPokemon[i]);
+            }
+        }
+
+        System.out.println();
+    }
+
+    public static void mostrarTabla(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon,
+                                    String[] MENSAJES_EFICACIAS) {
+        String strType;
+        int iType = 0;
+        double dEficacia;
+
+        do {
+            System.out.println("Qué tipo quieres mirar? (Mayúsculas y con tildes)");
+            strType = sc.next();
+
+        } while (!strType.equals("AGUA") && !strType.equals("ACERO") && !strType.equals("BICHO") &&
+                !strType.equals("DRAGÓN") && !strType.equals("ELÉCTRICO") && !strType.equals("FANTASMA") &&
+                !strType.equals("FUEGO") && !strType.equals("HADA") && !strType.equals("HIELO") &&
+                !strType.equals("LUCHA") && !strType.equals("NORMAL") && !strType.equals("PLANTA") &&
+                !strType.equals("PSÍQUICO") && !strType.equals("ROCA") && !strType.equals("SINIESTRO") &&
+                !strType.equals("TIERRA") && !strType.equals("VENENO") && !strType.equals("VOLADOR"));
+
+        for (int i = 0; i < tiposPokemon.length; i++) {
+            if (strType.equals(tiposPokemon[i])) {
+                iType = i;
+            }
+        }
+
+        System.out.println("Es super eficaz contra:");
+        for (int i = 0; i < efectividadesPokemon.length; i++) {
+            dEficacia = efectividadesPokemon[iType][i];
+
+            if (dEficacia == Constantes.EFICACIA_NA) {
+                dEficacia = Constantes.INDICE_NA;
+            }
+            if (dEficacia == Constantes.EFICACIA_NME) {
+                dEficacia = Constantes.INDICE_NME;
+            }
+            if (dEficacia == Constantes.EFICACIA_NEUTRO) {
+                dEficacia = Constantes.INDICE_NEUTRO;
+            }
+            if (dEficacia == Constantes.EFICACIA_EME) {
+                dEficacia = Constantes.INDICE_EME;
+            }
+
+            System.out.printf("%s: %s%n", tiposPokemon[i], MENSAJES_EFICACIAS[(int) dEficacia]);
+        }
+
+        System.out.println();
+    }
+
 }
