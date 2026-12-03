@@ -59,7 +59,27 @@ public class Pokemon {
 
                     break;
                 case 4:
+                    do {
+                        System.out.println("¿El pokemon atacado tiene 1 o 2 tipos?");
+                        iWeaknessChoice = sc.nextInt();
 
+                        if (iWeaknessChoice < 1 || iWeaknessChoice > 2) {
+                            System.out.printf("No existe un pokemon con %d tipos %n%n", iWeaknessChoice);
+                        }
+                    } while (iWeaknessChoice < 1  || iWeaknessChoice > 2);
+
+                    switch (iWeaknessChoice) {
+                        case 1:
+                            calcularAtacadoSingle(sc, Constantes.tiposPokemon, Constantes.efectividadesPokemon,
+                                    Constantes.MENSAJES_EFICACIAS);
+
+                            break;
+                        case 2:
+                            calcularAtacadoDouble(sc, Constantes.tiposPokemon, Constantes.efectividadesPokemon,
+                                    Constantes.MENSAJES_EFICACIAS);
+
+                            break;
+                    }
 
                     break;
                 case 5:
@@ -76,15 +96,10 @@ public class Pokemon {
         int iType = 0;
 
         do {
-            System.out.println("Qué tipo quieres mirar? (Mayúsculas y con tildes)");
+            System.out.println("¿Qué tipo quieres mirar? (Mayúsculas y con tildes)");
             strType = sc.next();
 
-        } while (!strType.equals("AGUA") && !strType.equals("ACERO") && !strType.equals("BICHO") &&
-                !strType.equals("DRAGÓN") && !strType.equals("ELÉCTRICO") && !strType.equals("FANTASMA") &&
-                !strType.equals("FUEGO") && !strType.equals("HADA") && !strType.equals("HIELO") &&
-                !strType.equals("LUCHA") && !strType.equals("NORMAL") && !strType.equals("PLANTA") &&
-                !strType.equals("PSÍQUICO") && !strType.equals("ROCA") && !strType.equals("SINIESTRO") &&
-                !strType.equals("TIERRA") && !strType.equals("VENENO") && !strType.equals("VOLADOR"));
+        } while (comprobarTipoExiste(strType));
 
         for (int i = 0; i < tiposPokemon.length; i++) {
             if (strType.equals(tiposPokemon[i])) {
@@ -112,12 +127,7 @@ public class Pokemon {
             System.out.println("Introduce el primer tipo (Mayúsculas y con tildes)");
             strType1 = sc.next();
 
-        } while (!strType1.equals("AGUA") && !strType1.equals("ACERO") && !strType1.equals("BICHO") &&
-                !strType1.equals("DRAGÓN") && !strType1.equals("ELÉCTRICO") && !strType1.equals("FANTASMA") &&
-                !strType1.equals("FUEGO") && !strType1.equals("HADA") && !strType1.equals("HIELO") &&
-                !strType1.equals("LUCHA") && !strType1.equals("NORMAL") && !strType1.equals("PLANTA") &&
-                !strType1.equals("PSÍQUICO") && !strType1.equals("ROCA") && !strType1.equals("SINIESTRO") &&
-                !strType1.equals("TIERRA") && !strType1.equals("VENENO") && !strType1.equals("VOLADOR"));
+        } while (comprobarTipoExiste(strType1));
 
         for (int i = 0; i < tiposPokemon.length; i++) {
             if (strType1.equals(tiposPokemon[i])) {
@@ -129,12 +139,7 @@ public class Pokemon {
             System.out.println("Introduce el segundo tipo (Mayúsculas y con tildes)");
             strType2 = sc.next();
 
-        } while (!strType2.equals("AGUA") && !strType2.equals("ACERO") && !strType2.equals("BICHO") &&
-                !strType2.equals("DRAGÓN") && !strType2.equals("ELÉCTRICO") && !strType2.equals("FANTASMA") &&
-                !strType2.equals("FUEGO") && !strType2.equals("HADA") && !strType2.equals("HIELO") &&
-                !strType2.equals("LUCHA") && !strType2.equals("NORMAL") && !strType2.equals("PLANTA") &&
-                !strType2.equals("PSÍQUICO") && !strType2.equals("ROCA") && !strType2.equals("SINIESTRO") &&
-                !strType2.equals("TIERRA") && !strType2.equals("VENENO") && !strType2.equals("VOLADOR"));
+        } while (comprobarTipoExiste(strType2));
 
         for (int i = 0; i < tiposPokemon.length; i++) {
             if (strType2.equals(tiposPokemon[i])) {
@@ -173,12 +178,7 @@ public class Pokemon {
             System.out.println("Qué tipo quieres mirar? (Mayúsculas y con tildes)");
             strType = sc.next();
 
-        } while (!strType.equals("AGUA") && !strType.equals("ACERO") && !strType.equals("BICHO") &&
-                !strType.equals("DRAGÓN") && !strType.equals("ELÉCTRICO") && !strType.equals("FANTASMA") &&
-                !strType.equals("FUEGO") && !strType.equals("HADA") && !strType.equals("HIELO") &&
-                !strType.equals("LUCHA") && !strType.equals("NORMAL") && !strType.equals("PLANTA") &&
-                !strType.equals("PSÍQUICO") && !strType.equals("ROCA") && !strType.equals("SINIESTRO") &&
-                !strType.equals("TIERRA") && !strType.equals("VENENO") && !strType.equals("VOLADOR"));
+        } while (comprobarTipoExiste(strType));
 
         for (int i = 0; i < tiposPokemon.length; i++) {
             if (strType.equals(tiposPokemon[i])) {
@@ -203,15 +203,10 @@ public class Pokemon {
         double dEficacia;
 
         do {
-            System.out.println("Qué tipo quieres mirar? (Mayúsculas y con tildes)");
+            System.out.println("¿Qué tipo quieres mirar? (Mayúsculas y con tildes)");
             strType = sc.next();
 
-        } while (!strType.equals("AGUA") && !strType.equals("ACERO") && !strType.equals("BICHO") &&
-                !strType.equals("DRAGÓN") && !strType.equals("ELÉCTRICO") && !strType.equals("FANTASMA") &&
-                !strType.equals("FUEGO") && !strType.equals("HADA") && !strType.equals("HIELO") &&
-                !strType.equals("LUCHA") && !strType.equals("NORMAL") && !strType.equals("PLANTA") &&
-                !strType.equals("PSÍQUICO") && !strType.equals("ROCA") && !strType.equals("SINIESTRO") &&
-                !strType.equals("TIERRA") && !strType.equals("VENENO") && !strType.equals("VOLADOR"));
+        } while (comprobarTipoExiste(strType));
 
         for (int i = 0; i < tiposPokemon.length; i++) {
             if (strType.equals(tiposPokemon[i])) {
@@ -219,7 +214,7 @@ public class Pokemon {
             }
         }
 
-        System.out.println("Es super eficaz contra:");
+        System.out.println("Su tabla de efectividades es:");
         for (int i = 0; i < efectividadesPokemon.length; i++) {
             dEficacia = efectividadesPokemon[iType][i];
 
@@ -242,4 +237,138 @@ public class Pokemon {
         System.out.println();
     }
 
+    public static void calcularAtacadoSingle(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon,
+                                             String[] MENSAJES_EFICACIAS) {
+        String strTypeMove;
+        String strType;
+        int iTypeMove = 0;
+        int iType = 0;
+        double dEficacia;
+
+        do {
+            System.out.println("¿De qué tipo es el movimiento atacante? (Mayúsculas y con tildes)");
+            strTypeMove = sc.next();
+
+        } while (comprobarTipoExiste(strTypeMove));
+
+        for (int i = 0; i < tiposPokemon.length; i++) {
+            if (strTypeMove.equals(tiposPokemon[i])) {
+                iTypeMove = i;
+            }
+        }
+
+        do {
+            System.out.println("¿De qué tipo es tu pokemon? (Mayúsculas y con tildes)");
+            strType = sc.next();
+
+        } while (comprobarTipoExiste(strType));
+
+        for (int i = 0; i < tiposPokemon.length; i++) {
+            if (strType.equals(tiposPokemon[i])) {
+                iType = i;
+            }
+        }
+
+        dEficacia = efectividadesPokemon[iTypeMove][iType];
+
+        if (dEficacia == Constantes.EFICACIA_NA) {
+            dEficacia = Constantes.INDICE_NA;
+        }
+        if (dEficacia == Constantes.EFICACIA_NME) {
+            dEficacia = Constantes.INDICE_NME;
+        }
+        if (dEficacia == Constantes.EFICACIA_NEUTRO) {
+            dEficacia = Constantes.INDICE_NEUTRO;
+        }
+        if (dEficacia == Constantes.EFICACIA_EME) {
+            dEficacia = Constantes.INDICE_EME;
+        }
+
+        System.out.printf("El ataque %s %s contra el pokemon de tipo %s%n", strTypeMove,
+                MENSAJES_EFICACIAS[(int) dEficacia], strType);
+
+        System.out.println();
+    }
+
+    public static void calcularAtacadoDouble(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon,
+                                             String[] MENSAJES_EFICACIAS) {
+        String strTypeMove;
+        String strType1;
+        String strType2;
+        int iTypeMove = 0;
+        int iType1 = 0;
+        int iType2 = 0;
+        double dEficacia;
+
+        do {
+            System.out.println("¿De qué tipo es el movimiento atacante? (Mayúsculas y con tildes)");
+            strTypeMove = sc.next();
+
+        } while (comprobarTipoExiste(strTypeMove));
+
+        for (int i = 0; i < tiposPokemon.length; i++) {
+            if (strTypeMove.equals(tiposPokemon[i])) {
+                iTypeMove = i;
+            }
+        }
+
+        do {
+            System.out.println("¿Cual es el primer tipo de tu pokemon? (Mayúsculas y con tildes)");
+            strType1 = sc.next();
+
+        } while (comprobarTipoExiste(strType1));
+
+        for (int i = 0; i < tiposPokemon.length; i++) {
+            if (strType1.equals(tiposPokemon[i])) {
+                iType1 = i;
+            }
+        }
+
+        do {
+            System.out.println("¿Cual es el segundo tipo de tu pokemon? (Mayúsculas y con tildes)");
+            strType2 = sc.next();
+
+        } while (comprobarTipoExiste(strType2));
+
+        for (int i = 0; i < tiposPokemon.length; i++) {
+            if (strType2.equals(tiposPokemon[i])) {
+                iType2 = i;
+            }
+        }
+
+        dEficacia = efectividadesPokemon[iTypeMove][iType1] * efectividadesPokemon[iTypeMove][iType2];
+
+        if (dEficacia == Constantes.EFICACIA_NA) {
+            dEficacia = Constantes.INDICE_NA;
+        }
+        if (dEficacia == Constantes.EFICACIA_DNE) {
+            dEficacia = Constantes.INDICE_DNE;
+        }
+        if (dEficacia == Constantes.EFICACIA_NME) {
+            dEficacia = Constantes.INDICE_NME;
+        }
+        if (dEficacia == Constantes.EFICACIA_NEUTRO) {
+            dEficacia = Constantes.INDICE_NEUTRO;
+        }
+        if (dEficacia == Constantes.EFICACIA_EME) {
+            dEficacia = Constantes.INDICE_EME;
+        }
+        if (dEficacia == Constantes.EFICACIA_DE) {
+            dEficacia = Constantes.INDICE_DE;
+        }
+
+        System.out.printf("El ataque %s %s contra el pokemon de tipo %s %s%n", strTypeMove,
+                MENSAJES_EFICACIAS[(int) dEficacia], strType1, strType2);
+
+        System.out.println();
+    }
+
+    public static boolean comprobarTipoExiste(String strType) {
+        return !strType.equals("AGUA") && !strType.equals("ACERO") && !strType.equals("BICHO") &&
+                !strType.equals("DRAGÓN") && !strType.equals("ELÉCTRICO") && !strType.equals("FANTASMA") &&
+                !strType.equals("FUEGO") && !strType.equals("HADA") && !strType.equals("HIELO") &&
+                !strType.equals("LUCHA") && !strType.equals("NORMAL") && !strType.equals("PLANTA") &&
+                !strType.equals("PSÍQUICO") && !strType.equals("ROCA") && !strType.equals("SINIESTRO") &&
+                !strType.equals("TIERRA") && !strType.equals("VENENO") && !strType.equals("VOLADOR");
+    }
 }
