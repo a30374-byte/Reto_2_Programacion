@@ -1,102 +1,130 @@
 import java.util.Random;
 import java.util.Scanner;
-public class mesetas {
-    static Scanner sc = new Scanner(System.in);
-    static Random random = new Random();
+
+public class Mesetas {
     public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
+        int x;
+        int y;
+        int N;
+
         System.out.print("Introduce el tamaño de la matriz (amplitud del terreno): ");
-        int n = sc.nextInt();
+        N = sc.nextInt();
 
-        int[][] matriz = new int[n][n];
+        int[][] matTerreno = new int[N][N];
 
-        rellenarMatriz(matriz);
-        mostrarMatriz(matriz);
-        System.out.println("Si la casilla seleccionada es la mayor de sus vecinos (las que tiene en contacto), se considera un pico, " +
-                "si es la menor se considera valle y si 3 de sus vecinos comparten su mismo valor, se considera meseta");
-        System.out.print("Introduce la coordenada X (horizontal): ");
-        int x = (sc.nextInt()-1);
+        rellenarMatriz(matTerreno, rand);
+        mostrarMatriz(matTerreno);
 
-        System.out.print("Introduce la coordenada Y (vertical): ");
-        int y = (sc.nextInt()-1);
+        System.out.println("Si la casilla seleccionada es la mayor de sus vecinos (las que tiene en contacto), " +
+                "se considera un pico, si es la menor se considera valle y si 3 de sus vecinos comparten su mismo" +
+                        "valor, se considera meseta");
 
-        if (y < 0 || y >= n || x < 0 || x >= n) {
-            System.out.println("Coordenadas fuera de la matriz.");
-        } else {
-            comprobarPosicion(matriz, x, y);
-        }
 
-        sc.close();
+
+        do {
+            System.out.print("Introduce la coordenada X (horizontal): ");
+            x = (sc.nextInt()-1);
+            System.out.print("Introduce la coordenada Y (vertical): ");
+            y = (sc.nextInt()-1);
+
+            if (y < 0 || y >= N || x < 0 || x >= N) {
+                System.out.println("Coordenadas fuera de la matriz.");
+            }
+        } while (y < 0 || y >= N || x < 0 || x >= N);
+
+        comprobarPosicion(matTerreno, x, y);
     }
 
-    //Rellena la matriz con valores aleatorios entre 0 y 9.
-    public static void rellenarMatriz(int[][] matriz) {//Rellena la matriz con valores aleatorios entre 0 y 9.
+    /**
+     *
+     * @param matriz rellenamos esta matriz con valores
+     * @param rand los valores son generados al azar entre el 0 y el 9 con la función rand.nextInt(10)
+     */
+    public static void rellenarMatriz(int[][] matriz, Random rand) {
 
         for (int i = 0; i < matriz.length; i++) {
             for (int j = 0; j < matriz[i].length; j++) {
-                matriz[i][j] = random.nextInt(10);
+                matriz[i][j] = rand.nextInt(10);
             }
         }
     }
-    public static void mostrarMatriz(int[][] matriz){//muestra los valores de la matriz
-        for (int[] ints : matriz) {
-            for (int j = 0; j < matriz.length; j++) {
-                System.out.print(ints[j]);
+
+    /**
+     *
+     * @param matriz recorremos esta matriz y la mostramos
+     */
+    public static void mostrarMatriz(int[][] matriz) {
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[i].length; j++) {
+                System.out.print(matriz[i][j]);
             }
             System.out.println();
         }
     }
-    public static void comprobarPosicion(int[][] matriz, int x, int y) {//comprueba la posicion introducida
-        int valor = matriz[y][x];
-        int maximo = Integer.MIN_VALUE;
-        int minimo = Integer.MAX_VALUE;
-        int suma = 0;
-        int iguales = 0;
-        int cantidad = 0;
+
+    /**
+     *
+     * @param matriz esta es la matriz que recorremos para comprobar la posición
+     * @param x esta es la coordenada x en nuestra matriz
+     * @param y esta es la coordenada y en nuestra matriz
+     */
+    public static void comprobarPosicion(int[][] matriz, int x, int y) {
+        int iValor = matriz[y][x];
+        int iMax = Integer.MIN_VALUE;
+        int iMin = Integer.MAX_VALUE;
+        int iSuma = 0;
+        int iIguales = 0;
+        int iCantidad = 0;
 
         for (int i = x - 1; i <= x + 1; i++) {
             for (int j = y - 1; j <= y + 1; j++) {
-                if (i == x && j == y) {
-                    continue;
-                }
-                if (i >= 0 && i < matriz.length && j >= 0 && j < matriz[i].length) {
-                    int vecino = matriz[i][j];
+                /* Comprobamos las posiciones de las variables vecinas y al mismo tiempo nos aseguramos de que
+                    i y j sean correctamente x e y
+                 */
+                if ((i >= 0 && i < matriz.length && j >= 0 && j < matriz[i].length) && (i == x && j == y)) {
+                    int iVecino = matriz[i][j];
 
-                    suma += vecino;
-                    cantidad++;
+                    iSuma += iVecino;
+                    iCantidad++;
 
-                    if (vecino == valor) {//comprueba el numero de vecinos iguales
-                        iguales++;
+                    // Comprobamos los vecinos iguales, máximos y mínimos
+                    if (iVecino == iValor) {
+                        iIguales++;
                     }
-                    if (vecino < minimo) {//comprueba si alguno de los vecinos es mayor que el anterior maximo registrado
-                        minimo = vecino;
+                    if (iVecino < iMin) {
+                        iMin = iVecino;
                     }
-                    if (vecino > maximo) {//comprueba si alguno de los vecinos es menor que el anterior minimo registrado
-                        maximo = vecino;
+                    if (iVecino > iMax) {
+                        iMax = iVecino;
                     }
                 }
             }
         }
 
-        if (cantidad == 0) {//indica que no tiene vecinos, normalmente solo ocurre con matrices de tamaño 1
+        // Indica que no tiene vecinos, normalmente solo ocurre con matrices de tamaño 1
+        if (iCantidad == 0) {
             System.out.println("No hay elementos adyacentes");
             return;
         }
 
-        boolean pico = valor >= maximo;//comprueba si el valor seleccionado sigue siendo el maximo entre sus vecinos
-        boolean valle = valor <= minimo;//comprueba si el valor seleccionado sigue siendo el menor entre sus vecinos
-        boolean meseta = valor == Math.round((float) suma / cantidad) || iguales >= 3;//comprueba si al menos 3 vecinos comparten su mismo valor
+        // Comprobamos que los valores sigan siendo los correctos
+        boolean bPico = iValor >= iMax;
+        boolean bValle = iValor <= iMin;
+        boolean bMeseta = iValor == Math.round((float) iSuma / iCantidad) || iIguales >= 3;
 
-        System.out.println("Valor seleccionado: " + valor);
-        if (pico) {
+        System.out.printf("Valor seleccionado: %d", iValor);
+        if (bPico) {
             System.out.println("Es un pico");
         }
-        if (valle) {
+        if (bValle) {
             System.out.println("Es un valle");
         }
-        if (meseta) {
+        if (bMeseta) {
             System.out.println("Es una meseta");
         }
-        if (!pico && !valle && !meseta) {
+        if (!bPico && !bValle && !bMeseta) {
             System.out.println("No es ni pico ni valle ni meseta");
         }
     }
