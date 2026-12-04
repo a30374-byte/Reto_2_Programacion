@@ -27,11 +27,11 @@ public class Constantes {
     /*Mensaje segun la eficacia*/
     public static String[] MENSAJES_EFICACIAS = {
             "NO ES MUY EFICAZ",
-            "NEUTRO",
+            "ES NEUTRO",
             "ES MUY EFICAZ",
             "NO AFECTA",
-            "DOBLEMENTE EFICAZ",
-            "DOBLEMENTE NO MUY EFICAZ"
+            "ES DOBLEMENTE EFICAZ",
+            "ES DOBLEMENTE NO MUY EFICAZ"
     };
 
 /*INDICES de los mensaje anteriores
