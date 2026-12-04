@@ -9,6 +9,12 @@ public class Pokemon {
         int iChoice;
         int iWeaknessChoice;
 
+        /*
+            El primer do while comprueba que la opción sea distinta de 5, que es la condición para terminar el
+            programa.
+            El segundo do while comprueba que hayamos introducido una opción entre 1 y 5, ya que son las únicas
+            opciones permitidas.
+         */
         do {
             do {
                 System.out.println("TABLA DE TIPOS - POKEMON");
@@ -27,6 +33,11 @@ public class Pokemon {
 
             System.out.println();
 
+            /*
+                Este switch se encarga de llevarnos hacia la función que hayamos solicitado con el iChoice.
+                Las opciones iChoice 1 y 4 tienen otro switch dentro que lleva a una función distinta según
+                si el usuario desea comprobar un pokemon con 1 o 2 tipos.
+             */
             switch (iChoice) {
                 case 1:
                     do {
@@ -91,22 +102,38 @@ public class Pokemon {
         } while (iChoice != 5);
     }
 
+    /**
+     * Esta función calcula las debilidades de un único tipo
+     * @param sc pasamos el Scanner sc para poder insertar el tipo que el usuario nos ha pasado por teclado
+     * @param tiposPokemon pasamos el string con todos los tipos de pokemon para poder correlar el tipo
+     *                     introducido con su posición en el array, esto se usará con la siguiente matriz
+     * @param efectividadesPokemon esta matriz contiene todos los tipos con la efectividad que tiene sobre
+     *                             los demás (y el mismo) tipo(s). Es, básicamente, la tabla de tipos de
+     *                             pokemon. La recorremos para sacar, con la posición que hemos sacado
+     *                             anteriormente, la debilidad del tipo elegido.
+     */
     public static void calcularDebilidadesSingle(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon) {
         String strType;
         int iType = 0;
 
+        // Este do while se repite hasta que pongamos un tipo existente
         do {
             System.out.println("¿Qué tipo quieres mirar? (Mayúsculas y con tildes)");
             strType = sc.next();
 
         } while (comprobarTipoExiste(strType));
 
+        // Guardamos el índice del tipo que el usuario ha introducido, recorriendo el array de tiposPokemon.
         for (int i = 0; i < tiposPokemon.length; i++) {
             if (strType.equals(tiposPokemon[i])) {
                 iType = i;
             }
         }
 
+        /* Ahora recorremos el array de efectividadesPokemon, situandonos en la fila de nuestro tipo y sacando el
+           tipo al que es debil nuestro pokemon si la efectividad sobre nuestro pokemon es 2, es decir, super
+           eficaz (es decir débil).
+         */
         System.out.println("Sus debilidades son:");
         for (int i = 0; i < efectividadesPokemon.length; i++) {
             if (efectividadesPokemon[i][iType] == 2) {
@@ -117,18 +144,30 @@ public class Pokemon {
         System.out.println();
     }
 
+    /**
+     * Esta función calcula las debilidades de dos tipos
+     * @param sc pasamos el Scanner sc para poder insertar el tipo que el usuario nos ha pasado por teclado
+     * @param tiposPokemon pasamos el string con todos los tipos de pokemon para poder correlar el tipo
+     *                     introducido con su posición en el array, esto se usará con la siguiente matriz
+     * @param efectividadesPokemon esta matriz contiene todos los tipos con la efectividad que tiene sobre
+     *                             los demás (y el mismo) tipo(s). Es, básicamente, la tabla de tipos de
+     *                             pokemon. La recorremos para sacar, con la posición que hemos sacado
+     *                             anteriormente, la debilidad del tipo elegido.
+     */
     public static void calcularDebilidadesDouble(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon) {
         String strType1;
         String strType2;
         int iType1 = 0;
         int iType2 = 0;
 
+        // Este do while se repite hasta que pongamos un tipo existente
         do {
             System.out.println("Introduce el primer tipo (Mayúsculas y con tildes)");
             strType1 = sc.next();
 
         } while (comprobarTipoExiste(strType1));
 
+        // Recorremos tiposPokemon para guardar el primer tipo en su índice
         for (int i = 0; i < tiposPokemon.length; i++) {
             if (strType1.equals(tiposPokemon[i])) {
                 iType1 = i;
@@ -141,12 +180,20 @@ public class Pokemon {
 
         } while (comprobarTipoExiste(strType2));
 
+        // Guardamos el segundo tipo en su indice
         for (int i = 0; i < tiposPokemon.length; i++) {
             if (strType2.equals(tiposPokemon[i])) {
                 iType2 = i;
             }
         }
 
+        /*
+        Calculamos sus debilidades en base al primer tipo, si es igual a dos comprobamos que teniendo el segundo
+        tipo en cuenta, siga siendo mayor que 1 (es decir, debil a ese tipo). Entonces, comprobamos qué tan eficaz
+        es, y lo mencionamos.
+        Con el segundo tipo usamos la misma lógica, pero también nos aseguramos de que no estemos repitiendo una
+        debilidad que ya esté en el primer tipo.
+         */
         System.out.println("Sus debilidades son:");
         for (int i = 0; i < efectividadesPokemon.length; i++) {
             if (efectividadesPokemon[i][iType1] == 2) {
@@ -170,6 +217,15 @@ public class Pokemon {
         System.out.println();
     }
 
+    /**
+     *
+     * @param sc pasamos el scanner para poder preguntar el tipo y guardarlo mediante lo que nos pase el usuario
+     *           por teclado
+     * @param tiposPokemon traemos el String de tiposPokemon para poder sacar el índice del tipo que nos han
+     *                     preguntado, usando la siguiente matriz
+     * @param efectividadesPokemon ponemos nuestro indice obtenido con tiposPokemon para encontrar la posición de
+     *                             nuestro tipo en la matriz efectividadesPokemon
+     */
     public static void calcularSuperEficaz(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon) {
         String strType;
         int iType = 0;
@@ -180,12 +236,16 @@ public class Pokemon {
 
         } while (comprobarTipoExiste(strType));
 
+        // Guardamos el índice del tipo que el usuario ha introducido, recorriendo el array de tiposPokemon.
         for (int i = 0; i < tiposPokemon.length; i++) {
             if (strType.equals(tiposPokemon[i])) {
                 iType = i;
             }
         }
 
+        /* Ahora recorremos el array de efectividadesPokemon, situandonos en la fila de nuestro tipo y sacando
+        los tipos contra los que somos super eficaces
+         */
         System.out.println("Es super eficaz contra:");
         for (int i = 0; i < efectividadesPokemon.length; i++) {
             if (efectividadesPokemon[iType][i] == 2) {
@@ -196,6 +256,15 @@ public class Pokemon {
         System.out.println();
     }
 
+    /**
+     *
+     * @param sc pasamos el scanner para poder preguntar el tipo y guardarlo mediante lo que nos pase el usuario
+     *           por teclado
+     * @param tiposPokemon pasamos el String tiposPokemon para sacar el indice de nuestro tipo
+     * @param efectividadesPokemon usamos efectividadesPokemon para guardar la eficacia en nuestro indice
+     *                             mientras recorremos el array
+     * @param MENSAJES_EFICACIAS pasamos este string para sacar los mensajes asignados a cada eficacia
+     */
     public static void mostrarTabla(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon,
                                     String[] MENSAJES_EFICACIAS) {
         String strType;
@@ -237,6 +306,15 @@ public class Pokemon {
         System.out.println();
     }
 
+    /**
+     *
+     * @param sc pasamos el scanner para poder preguntar el tipo y guardarlo mediante lo que nos pase el usuario
+     *           por teclado
+     * @param tiposPokemon pasamos los tipos para sacar los dos índices otra vez
+     * @param efectividadesPokemon usamos efectividadesPokemon para guardar la eficacia en nuestro indice
+     *                             que corresponda al ataque vs atacado.
+     * @param MENSAJES_EFICACIAS pasamos este string para sacar los mensajes asignados a cada eficacia
+     */
     public static void calcularAtacadoSingle(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon,
                                              String[] MENSAJES_EFICACIAS) {
         String strTypeMove;
@@ -290,6 +368,15 @@ public class Pokemon {
         System.out.println();
     }
 
+    /**
+     *
+     * @param sc pasamos el scanner para poder preguntar el tipo y guardarlo mediante lo que nos pase el usuario
+     *           por teclado
+     * @param tiposPokemon pasamos los tipos para sacar los dos índices otra vez
+     * @param efectividadesPokemon usamos efectividadesPokemon para guardar la eficacia en nuestro indice
+     *                             que corresponda al ataque vs atacado.
+     * @param MENSAJES_EFICACIAS pasamos este string para sacar los mensajes asignados a cada eficacia
+     */
     public static void calcularAtacadoDouble(Scanner sc, String[] tiposPokemon, double[][] efectividadesPokemon,
                                              String[] MENSAJES_EFICACIAS) {
         String strTypeMove;
@@ -363,6 +450,13 @@ public class Pokemon {
         System.out.println();
     }
 
+    /**
+     *
+     * @param strType el tipo introducido por scanner, lo comparamos con todos los tipos para asegurarnos
+     *                de que el tipo introducido es realmente un tipo que existe
+     * @return  devolvemos un booleano, true si existe, false si no. Esto lo pasamos en un do while, así
+     *          nos aseguramos de que se repita el bucle hasta que esta función devuelva true.
+     */
     public static boolean comprobarTipoExiste(String strType) {
         return !strType.equals("AGUA") && !strType.equals("ACERO") && !strType.equals("BICHO") &&
                 !strType.equals("DRAGÓN") && !strType.equals("ELÉCTRICO") && !strType.equals("FANTASMA") &&

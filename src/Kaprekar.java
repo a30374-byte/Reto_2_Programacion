@@ -27,6 +27,13 @@ public class Kaprekar {
         } while (iNum != 0);
     }
 
+    /**
+     * Esta función introduce el número que usaremos posteriormente, asegurandónos de que esté entre
+     * 0 y 65536 tal y como pide el enunciado
+     * @param sc nos traemos el scanner para poder introducir un número por teclado
+     * @param iNum introducimos el número, este será el que elevaremos al cuadrado
+     * @return devolvemos el número que acabamos de sacar (iNum)
+     */
     public static int introducirNumero(Scanner sc, int iNum) {
         do {
             System.out.println("Introduce un número entero");
@@ -36,6 +43,20 @@ public class Kaprekar {
         return iNum;
     }
 
+    /**
+     * Esta función busca el número de kaprekar, la información de como funciona está dentro mediante varios
+     * comentarios.
+     * @param iSquare este es el número elevado al cuadrado (iNum * iNum)
+     * @param iNum este es el número antes de ser elevado al cuadrado, lo comprobaremos con la sumas
+     *             para ver si el número es un número de kaprekar
+     * @param splitter este valor nos indica en que lugar del número separamos, aumenta en uno por cada vez que
+     *                 el número separado en 2 no suma el número de Kaprekar. Es el segundo valor en nuestra
+     *                 función strSquare.substring()
+     * @return devolvemos un booleano, si el iNum es igual a la suma de los dos números, devolvemos true y el
+     *         número es un número de Kaprekar. En caso contrario, volvemos a entrar en la función de forma
+     *         recursiva. Si hemos llegado al final del número, salimos con un return false. El número no es
+     *         un número de Kaprekar
+     */
     public static boolean buscarKaprekar(int iSquare, int iNum, int splitter) {
         /* Transformamos los dos números en strings para poder usar el metodo substring,
          que nos permite dividir strings
